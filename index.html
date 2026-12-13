@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="TARROW Work ’26: six canvas workwear looks for men. Pick a look to see every piece in it.">
+  <title>TARROW | Work ’26 Men</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Manrope;
+      src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --sand: #cac2b6;
+      --panel: #e4e1e2;
+      --pack: #d2cfcc;
+      --ink: #2e3754;
+      --brick: #874839;
+      --pill: #252934;
+      --button: #e7e4e4;
+      --u: min(0.069444vw, 0.111111dvh);
+      --panel-pad: max(16px, calc(25 * var(--u)));
+      --pack-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103837_02085cf8-5983-4df4-b754-7ed73f211852.png&w=2000&q=85");
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+    body {
+      color: var(--ink);
+      font-family: Manrope, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    button:focus-visible, .panel-scroll:focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+    svg { display: block; }
+    img, canvas { -webkit-tap-highlight-color: transparent; }
+    .app {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      grid-template-columns: max(250px, calc(340 * var(--u))) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      overflow: hidden;
+      background: var(--sand);
+    }
+    .stage {
+      position: relative;
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--sand);
+      cursor: grab;
+      touch-action: pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .stage.is-dragging, .stage.is-dragging * { cursor: grabbing !important; }
+    .plate {
+      position: absolute;
+      z-index: 0;
+      inset: -32px;
+      pointer-events: none;
+      background: center / cover no-repeat url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_d2b0109f-45f7-4474-b910-f7523683299e.png&w=1920&q=85");
+      filter: blur(14px);
+    }
+    .stage-header {
+      position: absolute;
+      z-index: 30;
+      inset: 0 0 auto;
+      height: max(52px, calc(92 * var(--u)));
+      padding: 0 calc(22 * var(--u)) 0 max(16px, calc(35 * var(--u)));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .wordmark {
+      pointer-events: auto;
+      font-size: max(16px, calc(25 * var(--u)));
+      font-weight: 700;
+      letter-spacing: .19em;
+      line-height: 1;
+    }
+    .tools { display: flex; align-items: center; gap: max(5px, calc(5 * var(--u))); pointer-events: auto; }
+    .tool {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: max(36px, calc(44 * var(--u)));
+      height: max(36px, calc(44 * var(--u)));
+    }
+    .tool svg { width: max(19px, calc(24 * var(--u))); height: max(19px, calc(24 * var(--u))); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .bag-badge {
+      position: absolute;
+      top: -1px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 9px;
+      background: var(--brick);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 18px;
+      text-align: center;
+    }
+    .bag-badge[hidden] { display: none; }
+    .intro {
+      position: absolute;
+      z-index: 1;
+      top: max(50px, calc(100 * var(--u)));
+      left: max(16px, calc(35 * var(--u)));
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .line-clip { display: block; overflow: hidden; padding: 0 .04em .03em 0; }
+    .headline {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: max(34px, calc(95 * var(--u)));
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -.037em;
+      word-spacing: .035em;
+    }
+    .subtitle {
+      margin-top: calc(-7 * var(--u));
+      font-size: max(12px, calc(22 * var(--u)));
+      font-weight: 400;
+      line-height: 1.35;
+    }
+    .headline span, .subtitle span, .panel-heading span { display: inline-block; }
+    .looks { position: absolute; z-index: 2; inset: 0; pointer-events: none; visibility: hidden; }
+    .look {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      will-change: transform, opacity, filter;
+      pointer-events: none;
+    }
+    .look-shadow {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 9%;
+      transform: translateY(50%);
+      background: radial-gradient(ellipse closest-side, rgba(67,55,42,.34), rgba(67,55,42,.14) 48%, transparent);
+    }
+    .look canvas { position: relative; display: block; width: 100%; height: 100%; }
+    .slot-buttons { position: absolute; z-index: 20; inset: 0; pointer-events: none; }
+    .slot-button { position: absolute; pointer-events: auto; border-radius: 12px; }
+    .slot-button:focus-visible { outline-offset: -3px; }
+    .name-pill {
+      position: absolute;
+      z-index: 25;
+      left: 0;
+      top: 0;
+      padding: 0 max(9px, calc(14 * var(--u)));
+      min-height: max(22px, calc(28 * var(--u)));
+      border-radius: 999px;
+      background: var(--pill);
+      color: #fff;
+      font-size: max(11px, calc(13 * var(--u)));
+      font-weight: 600;
+      line-height: max(22px, calc(28 * var(--u)));
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+    }
+    .product-panel {
+      position: relative;
+      z-index: 1;
+      grid-column: 1;
+      grid-row: 1;
+      min-height: 0;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .panel-scroll {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      padding: max(18px, calc(44 * var(--u))) calc(var(--panel-pad) - 1px) max(20px, calc(30 * var(--u))) var(--panel-pad);
+      -webkit-overflow-scrolling: touch;
+    }
+    .panel-scroll::-webkit-scrollbar { display: none; }
+    .panel-heading-row {
+      min-height: max(34px, calc(52 * var(--u)));
+      margin-bottom: calc(11 * var(--u));
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-heading {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: max(25px, calc(42 * var(--u)));
+      font-weight: 400;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .piece-count {
+      flex: 0 0 auto;
+      font-size: max(11px, calc(13 * var(--u)));
+      font-weight: 400;
+      letter-spacing: .14em;
+      white-space: nowrap;
+    }
+    .cards { display: grid; gap: calc(30 * var(--u)); }
+    .card { min-width: 0; }
+    .packshot {
+      position: relative;
+      width: 100%;
+      height: max(190px, calc(443 * var(--u)));
+      overflow: hidden;
+      border-radius: max(10px, calc(14 * var(--u)));
+      background: var(--pack);
+    }
+    .packshot-art {
+      position: absolute;
+      background-image: var(--pack-image);
+      background-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+      mask-composite: intersect;
+    }
+    .add-button {
+      position: absolute;
+      right: max(8px, calc(11 * var(--u)));
+      bottom: max(8px, calc(11 * var(--u)));
+      width: max(28px, calc(38 * var(--u)));
+      height: max(28px, calc(38 * var(--u)));
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--button);
+    }
+    .add-button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .card-copy { padding: max(9px, calc(15 * var(--u))) 1px 0; }
+    .product-name { font-size: max(13px, calc(17 * var(--u))); font-weight: 700; line-height: 1.35; }
+    .product-description { margin-top: max(2px, calc(4 * var(--u))); font-size: max(11px, calc(13.5 * var(--u))); font-weight: 400; line-height: 1.4; }
+    .product-price { margin-top: max(5px, calc(11 * var(--u))); font-size: max(12px, calc(16 * var(--u))); font-weight: 700; line-height: 1.3; }
+    .scrollbar {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      right: 0;
+      width: 12px;
+      height: 100%;
+      touch-action: none;
+      display: none;
+    }
+    .scrollbar.visible { display: block; }
+    .scroll-thumb { position: absolute; top: 0; right: 0; width: 5px; min-height: 28px; background: var(--brick); }
+    .live-region {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    body.loading .wordmark,
+    body.loading .headline span,
+    body.loading .subtitle span,
+    body.loading .panel-heading span,
+    body.loading .piece-count { visibility: hidden; }
+    .enter { animation: rise-in 950ms cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(45%); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-aspect-ratio: 115/100), (max-width: 540px) {
+      :root { --u: min(0.131579vw, 0.090909dvh); --panel-pad: max(16px, 3.5vw); }
+      .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 58fr 42fr; }
+      .stage { grid-column: 1; grid-row: 1; }
+      .product-panel { grid-column: 1; grid-row: 2; }
+      .stage-header { height: max(54px, calc(82 * var(--u))); padding: 0 calc(var(--panel-pad) - 8px) 0 var(--panel-pad); }
+      .wordmark { font-size: max(17px, calc(26 * var(--u))); }
+      .intro { top: max(52px, calc(82 * var(--u))); left: var(--panel-pad); }
+      .headline { font-size: max(40px, calc(78 * var(--u))); }
+      .subtitle { margin-top: -6px; font-size: max(12px, calc(20 * var(--u))); }
+      .panel-scroll { padding: max(12px, calc(20 * var(--u))) calc(var(--panel-pad) - 1px) max(20px, calc(30 * var(--u))) var(--panel-pad); }
+      .panel-heading-row { min-height: 0; margin-bottom: max(10px, calc(14 * var(--u))); }
+      .panel-heading { font-size: max(25px, calc(38 * var(--u))); }
+      .cards { gap: 10px; }
+      .card { display: grid; grid-template-columns: max(92px, calc(150 * var(--u))) minmax(0, 1fr); align-items: center; }
+      .packshot { height: max(92px, calc(150 * var(--u))); border-radius: 8px; }
+      .add-button { right: 8px; bottom: 50%; transform: translateY(50%); width: max(32px, calc(42 * var(--u))); height: max(32px, calc(42 * var(--u))); background: var(--pack); }
+      .card-copy { min-width: 0; padding: 0 max(42px, calc(56 * var(--u))) 0 max(12px, calc(18 * var(--u))); }
+      .product-name { font-size: max(14px, calc(19 * var(--u))); }
+      .product-description { margin-top: 2px; font-size: max(11.5px, calc(15 * var(--u))); }
+      .product-price { margin-top: 5px; font-size: max(13px, calc(17 * var(--u))); }
+    }
+    @media (min-width: 720px) and (max-aspect-ratio: 115/100) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 16px; }
+      .card { grid-template-columns: max(80px, calc(104 * var(--u))) minmax(0, 1fr); }
+      .packshot { height: max(100px, calc(134 * var(--u))); }
+      .add-button { width: max(30px, calc(36 * var(--u))); height: max(30px, calc(36 * var(--u))); }
+      .card-copy { padding-right: max(36px, calc(44 * var(--u))); padding-left: max(10px, calc(14 * var(--u))); }
+      .product-name { font-size: max(13px, calc(17 * var(--u))); }
+      .product-description { font-size: max(11px, calc(13.5 * var(--u))); }
+    }
+    @media (min-width: 541px) and (max-height: 500px) and (min-aspect-ratio: 115/100) {
+      :root { --u: min(0.069444vw, 0.111111dvh); --panel-pad: 14px; }
+      .app { grid-template-columns: clamp(196px, 32vw, 300px) minmax(0, 1fr); }
+      .stage-header { height: 48px; padding: 0 8px 0 16px; }
+      .intro { top: 44px; left: 16px; }
+      .headline { font-size: max(30px, 9.2vh); }
+      .subtitle { font-size: max(12px, calc(22 * var(--u))); }
+      .panel-scroll { padding: 12px 13px 20px 14px; }
+      .panel-heading-row { min-height: 0; margin-bottom: 8px; }
+      .panel-heading { font-size: 24px; }
+      .cards { gap: 16px; }
+      .packshot { height: max(150px, 46vh); }
+      .card-copy { padding-top: 9px; }
+      .product-name { font-size: max(13px, calc(17 * var(--u))); }
+      .product-description { font-size: max(11px, calc(13.5 * var(--u))); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body class="loading">
+  <main class="app">
+    <section class="stage" aria-label="Work ’26 looks">
+      <div class="plate" aria-hidden="true"></div>
+      <header class="stage-header">
+        <div class="wordmark">TARROW</div>
+        <div class="tools">
+          <button class="tool" type="button" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.6"></circle><path d="M16 16l6 6"></path></svg>
+          </button>
+          <button class="tool bag-button" type="button" aria-label="Bag, 0 items">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h15l1.3 15H3.2z"></path><path d="M8 10V5.8a4 4 0 0 1 8 0V10"></path></svg>
+            <span class="bag-badge" hidden>0</span>
+          </button>
+        </div>
+      </header>
+      <div class="intro">
+        <h1 class="headline line-clip"><span>Work <i>’26</i> Men</span></h1>
+        <p class="subtitle line-clip"><span>Six looks, made for the job</span></p>
+      </div>
+      <div class="looks" aria-hidden="true"></div>
+      <div class="slot-buttons"></div>
+      <div class="name-pill" aria-hidden="true"></div>
+    </section>
+    <aside class="product-panel" aria-label="The full kit">
+      <div class="panel-scroll" tabindex="0" aria-label="Products in this look">
+        <div class="panel-heading-row">
+          <h2 class="panel-heading line-clip"><span>The full kit</span></h2>
+          <span class="piece-count"></span>
+        </div>
+        <div class="cards"></div>
+      </div>
+      <div class="scrollbar" aria-hidden="true"><div class="scroll-thumb"></div></div>
+    </aside>
+    <div class="live-region" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+
+      const MODEL_URL = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_0757222f-18b8-4b37-a307-4c9e9aa92f0b.png&w=3504&q=85";
+      const SHEET = { width: 3504, height: 2336 };
+      const looks = [
+        { name: "Dock Walker", crop: [264,48,588,1064], shadow: [.5,1.2], products: ["Harbour Duck Jacket","Double-Knee Pant","Heavy Crew Tee","Foreman Lace Boot"] },
+        { name: "Brick Shift", crop: [1556,60,372,1048], shadow: [.49,1.35], products: ["Kiln Chore Jacket","Plaster Canvas Pant","Kiln Watch Cap"] },
+        { name: "Quarry Hand", crop: [2696,60,388,1056], shadow: [.5,1.1], products: ["Quarry Overshirt","Yard Work Pant","Night Shift Tee","Dock Watch Cap"] },
+        { name: "Night Rig", crop: [384,1204,336,1052], shadow: [.5,1.15], products: ["Rigger Bib Overall","Long Shift Crew","Foreman Lace Boot"] },
+        { name: "Plaster Run", crop: [1500,1204,416,1044], shadow: [.55,1.15], products: ["Plaster Zip Jacket","Timber Crew Tee","Carpenter Pant","Kiln Tool Tote"] },
+        { name: "Kiln Break", crop: [2688,1200,388,1044], shadow: [.58,1.2], products: ["Brickyard Overshirt","Gravel Crew Tee","Siteline Cap"] }
+      ];
+      const products = [
+        ["Harbour Duck Jacket","Dense cotton duck, built to last.","165",[56,100,536,488]],
+        ["Double-Knee Pant","Reinforced knees, roomy straight leg.","128",[776,68,312,556]],
+        ["Heavy Crew Tee","Thick ecru jersey with a tight collar.","48",[1324,108,512,484]],
+        ["Foreman Lace Boot","Full-grain leather on a welted sole.","240",[2028,212,396,352]],
+        ["Kiln Chore Jacket","Brick canvas with three patch pockets.","172",[2608,96,532,492]],
+        ["Plaster Canvas Pant","Undyed canvas, cut wide and straight.","118",[164,700,320,580]],
+        ["Kiln Watch Cap","Ribbed merino with a deep turn-up.","42",[744,796,384,360]],
+        ["Quarry Overshirt","Washed sand twill, worn open or shut.","154",[1324,712,520,516]],
+        ["Yard Work Pant","Navy twill with a hammer-ready seat.","112",[2072,708,324,572]],
+        ["Dock Watch Cap","Close-knit wool for early starts.","42",[2672,796,384,360]],
+        ["Night Shift Tee","Midnight jersey, soft from day one.","48",[80,1384,492,472]],
+        ["Rigger Bib Overall","Navy duck with brass side buttons.","186",[804,1284,264,636]],
+        ["Long Shift Crew","Long-sleeve jersey with ribbed cuffs.","64",[1340,1364,476,496]],
+        ["Plaster Zip Jacket","Light canvas, full zip, two pockets.","158",[1964,1368,540,496]],
+        ["Timber Crew Tee","Earth-brown cotton in a boxy cut.","48",[2628,1380,488,468]],
+        ["Kiln Tool Tote","Waxed canvas with six outer pockets.","78",[128,1960,380,496]],
+        ["Brickyard Overshirt","Brushed cotton, heavy as a jacket.","138",[684,1964,504,508]],
+        ["Gravel Crew Tee","Sand jersey that hides the dust.","48",[1336,1984,488,460]],
+        ["Siteline Cap","Six-panel twill with a curved brim.","38",[2032,2056,400,356]],
+        ["Carpenter Pant","Khaki drill with a side tool loop.","124",[2712,1936,300,556]]
+      ].map(([name, description, price, box]) => ({ name, description, price: "$" + price, box }));
+      const slotWide = [
+        { x:.818, rise:0, scale:1, opacity:1 }, { x:.586, rise:.061, scale:.8, opacity:1 },
+        { x:.368, rise:.095, scale:.64, opacity:.97 }, { x:.18, rise:.11, scale:.55, opacity:.82 },
+        { x:.027, rise:.142, scale:.436, opacity:.5 }, { x:-.13, rise:.16, scale:.38, opacity:0 }
+      ];
+      const slotStacked = [
+        { x:.8, rise:0, scale:1, opacity:1 }, { x:.555, rise:.061, scale:.8, opacity:1 },
+        { x:.363, rise:.095, scale:.64, opacity:.97 }, { x:.205, rise:.11, scale:.55, opacity:.82 },
+        { x:.068, rise:.142, scale:.436, opacity:.5 }, { x:-.13, rise:.16, scale:.38, opacity:0 }
+      ];
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const stage = $(".stage");
+      const panel = $(".product-panel");
+      const panelScroll = $(".panel-scroll");
+      const cardsEl = $(".cards");
+      const countEl = $(".piece-count");
+      const scrollbar = $(".scrollbar");
+      const scrollThumb = $(".scroll-thumb");
+      const pill = $(".name-pill");
+      const liveRegion = $(".live-region");
+      const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const modelEls = [];
+      const buttons = [];
+      let front = 0;
+      let bagCount = 0;
+      let geometry = null;
+      let rendered = [];
+      let timedMove = null;
+      let continuous = null;
+      let frameId = 0;
+      let lastFrame = 0;
+      let autoplayTimer = 0;
+      let swapPending = false;
+      let panelIndex = -1;
+      let hoveringLook = -1;
+      let focusedLook = -1;
+      let dragging = null;
+      let dragConsumedClick = false;
+      let panelHovered = false;
+      let panelFocus = false;
+      let lastPanelTouch = 0;
+      let scrollTarget = null;
+      let scrollLast = 0;
+      let scrollPointer = null;
+
+      const mod = (n, m) => ((n % m) + m) % m;
+      const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+      const smoothstep = t => t * t * (3 - 2 * t);
+      const halfSine = t => Math.sin(Math.PI * clamp(t, 0, 1));
+      const chooseSlots = () => matchMedia("(max-aspect-ratio: 115/100), (max-width: 540px)").matches ? slotStacked : slotWide;
+      const isShort = () => matchMedia("(min-width: 541px) and (max-height: 500px) and (min-aspect-ratio: 115/100)").matches;
+      const isStacked = () => matchMedia("(max-aspect-ratio: 115/100), (max-width: 540px)").matches;
+
+      function productCard(product) {
+        const card = document.createElement("article");
+        card.className = "card";
+        const shot = document.createElement("div");
+        shot.className = "packshot";
+        shot.setAttribute("aria-hidden", "true");
+        const art = document.createElement("div");
+        art.className = "packshot-art";
+        shot.append(art);
+        const add = document.createElement("button");
+        add.className = "add-button";
+        add.type = "button";
+        add.setAttribute("aria-label", "Add " + product.name + " to bag");
+        add.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"></path></svg>';
+        add.addEventListener("click", () => {
+          bagCount++;
+          const badge = $(".bag-badge");
+          badge.hidden = false;
+          badge.textContent = String(bagCount);
+          $(".bag-button").setAttribute("aria-label", "Bag, " + bagCount + (bagCount === 1 ? " item" : " items"));
+          resetAutoplay();
+        });
+        const copy = document.createElement("div");
+        copy.className = "card-copy";
+        copy.innerHTML = '<h3 class="product-name"></h3><p class="product-description"></p><p class="product-price"></p>';
+        $(".product-name", copy).textContent = product.name;
+        $(".product-description", copy).textContent = product.description;
+        $(".product-price", copy).textContent = product.price;
+        shot.append(add);
+        card.append(shot, copy);
+        card._art = art;
+        card._product = product;
+        return card;
+      }
+
+      function fitPackshots() {
+        cardsEl.querySelectorAll(".card").forEach(card => {
+          const area = $(".packshot", card);
+          const art = card._art;
+          if (!area || !art) return;
+          const [x,y,w,h] = card._product.box;
+          const ex = x - w * .045, ey = y - h * .035, ew = w * 1.09, eh = h * 1.07;
+          const k = Math.min(area.clientWidth * .8 / Math.max(ew, 470), area.clientHeight * .8 / Math.max(eh, 540));
+          art.style.width = ew * k + "px";
+          art.style.height = eh * k + "px";
+          art.style.left = (area.clientWidth - ew * k) / 2 + "px";
+          art.style.top = (area.clientHeight - eh * k) / 2 + "px";
+          art.style.backgroundSize = 3200 * k + "px " + 2560 * k + "px";
+          art.style.backgroundPosition = -ex * k + "px " + -ey * k + "px";
+        });
+        updateScrollbar();
+      }
+
+      function swapPanel(index) {
+        front = mod(index, looks.length);
+        updateButtonLabels();
+        if (swapPending || panelIndex === front) return;
+        const renderCards = () => {
+          const fragment = document.createDocumentFragment();
+          looks[front].products.forEach(name => {
+            const product = products.find(item => item.name === name);
+            if (product) fragment.append(productCard(product));
+          });
+          cardsEl.replaceChildren(fragment);
+          panelIndex = front;
+          countEl.textContent = looks[front].products.length + " PIECES";
+          panelScroll.scrollTop = 0;
+          fitPackshots();
+          cardsEl.style.opacity = "";
+          if (!prefersReduced.matches && cardsEl.animate) {
+            cardsEl.animate([{opacity:.35},{opacity:1}], {duration:30});
+          }
+          updateScrollbar();
+        };
+        if (prefersReduced.matches) {
+          renderCards();
+          return;
+        }
+        cardsEl.style.opacity = "0";
+        swapPending = true;
+        setTimeout(() => {
+          swapPending = false;
+          renderCards();
+        }, 40);
+      }
+
+      function updateButtonLabels() {
+        buttons.forEach((button, slot) => {
+          const index = mod(front + slot, 6);
+          button.setAttribute("aria-label", slot === 0 ? looks[index].name + ", current look" : "Show the " + looks[index].name + " look");
+        });
+      }
+
+      function layout() {
+        const rect = stage.getBoundingClientRect();
+        const W = rect.width, H = rect.height;
+        if (!W || !H) return;
+        const stack = isStacked();
+        const short = isShort();
+        const slots = chooseSlots();
+        const intro = $(".intro");
+        const titleBottom = intro.offsetTop + intro.offsetHeight;
+        let floor, S;
+        if (stack) {
+          floor = H - Math.max(14, H * .045);
+          S = Math.min((floor - titleBottom - 28) / 1.015, W * .68);
+        } else if (short) {
+          floor = H - 18;
+          S = Math.min((floor - 76) / 1.035, W * .56);
+        } else {
+          S = Math.min(H * .658, W * .54);
+          floor = H * .838;
+          floor -= .3 * (H * .658 - S);
+        }
+        S = Math.max(80, S);
+        if (!stack) {
+          for (let s = 1; s <= 4; s++) {
+            const item = slots[s];
+            if (item.x * W - S * item.scale * .22 <= intro.offsetLeft + intro.offsetWidth) {
+              const pillHeight = pill.offsetHeight || 22;
+              S = Math.min(S, (floor - titleBottom - 8 - pillHeight) / (item.scale * 1.09 + item.rise));
+            }
+          }
+          S = Math.max(80, S);
+        }
+        geometry = { W, H, S, floor, slots, stack, short };
+        modelEls.forEach((entry, i) => {
+          const [,,cw,ch] = looks[i].crop;
+          entry.naturalHeight = S * ch / 1064;
+          entry.naturalWidth = entry.naturalHeight * cw / ch;
+          const backingScale = Math.min(1, Math.min(entry.naturalHeight * Math.min(2, devicePixelRatio || 1), ch) / ch);
+          if (entry.backingScale !== backingScale) paintLook(entry, backingScale);
+          entry.el.style.width = entry.naturalWidth + "px";
+          entry.el.style.height = entry.naturalHeight + "px";
+          const shadow = $(".look-shadow", entry.el);
+          shadow.style.width = looks[i].shadow[1] * entry.naturalWidth + "px";
+          shadow.style.left = (looks[i].shadow[0] - looks[i].shadow[1] / 2) * entry.naturalWidth + "px";
+        });
+        buttons.forEach(button => button.remove());
+        buttons.length = 0;
+        for (let slot = 0; slot < 5; slot++) {
+          const button = document.createElement("button");
+          button.className = "slot-button";
+          button.type = "button";
+          button.addEventListener("click", event => {
+            if (dragConsumedClick) { dragConsumedClick = false; event.preventDefault(); return; }
+            if (slot !== 0) advance(slot, true);
+          });
+          button.addEventListener("mouseenter", () => { hoveringLook = slot; });
+          button.addEventListener("mouseleave", () => { if (hoveringLook === slot) hoveringLook = -1; });
+          button.addEventListener("focus", () => { focusedLook = slot; });
+          button.addEventListener("blur", () => { if (focusedLook === slot) focusedLook = -1; });
+          $(".slot-buttons").append(button);
+          buttons.push(button);
+        }
+        updateButtonLabels();
+        renderNow();
+        fitPackshots();
+      }
+
+      function paintLook(entry, scale) {
+        const [sx,sy,sw,sh] = looks[entry.index].crop;
+        const canvas = entry.canvas;
+        canvas.width = Math.max(1, Math.round(sw * scale));
+        canvas.height = Math.max(1, Math.round(sh * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(entry.image, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+        const erase = points => {
+          ctx.save();
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          points.forEach(([x,y], i) => {
+            const px = (x - sx) * scale, py = (y - sy) * scale;
+            if (i === 0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+          });
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        };
+        if (entry.index === 1) erase([[1608,645],[1615,645],[1616,663],[1618,672],[1611,670],[1606,660]]);
+        if (entry.index === 3) {
+          erase([[470,1480],[491,1469],[500,1469],[512,1491],[515,1520],[505,1526],[494,1514],[481,1499]]);
+          erase([[489,1569],[500,1574],[512,1589],[508,1590],[499,1582]]);
+        }
+        entry.backingScale = scale;
+      }
+
+      function slotState(slot) {
+        const item = geometry.slots[mod(slot, 6)];
+        const x = item.x;
+        return { x, rise: item.rise, scale: item.scale, opacity: item.opacity, blur: 0, z: 10 - mod(slot,6) };
+      }
+
+      function layoutButtons() {
+        if (!geometry) return;
+        const { W, S, floor, slots } = geometry;
+        buttons.forEach((button, slot) => {
+          const current = slots[slot], next = slots[slot + 1];
+          const left = slot === 0 ? (current.x + next.x) * W / 2 : slot === 4 ? 0 : (current.x + next.x) * W / 2;
+          const right = slot === 0 ? W : (current.x + slots[slot - 1].x) * W / 2;
+          const bottom = floor - current.rise * S + 8;
+          const top = Math.max(52, bottom - current.scale * S * 1.16 - 8);
+          button.style.left = Math.max(0, left) + "px";
+          button.style.width = Math.max(0, right - Math.max(0,left)) + "px";
+          button.style.top = top + "px";
+          button.style.height = Math.max(24, bottom - top) + "px";
+        });
+      }
+
+      function stateAtPosition(P, speed = 0) {
+        const B = Math.floor(P + .000001);
+        const q = clamp(P - B, 0, 1);
+        const m = Math.sin(Math.PI * q);
+        const states = [];
+        for (let i = 0; i < 6; i++) {
+          const s = mod(i - B, 6);
+          const from = slotState(s), to = slotState(s - 1);
+          const interpolate = key => from[key] + (to[key] - from[key]) * q;
+          const ghost = s === 0 && q >= .0001;
+          states[i] = {
+            x: interpolate("x"), rise: interpolate("rise"), scale: interpolate("scale"),
+            opacity: interpolate("opacity") * (ghost ? 1 - .68 * Math.pow(m, .7) : 1),
+            blur: ghost ? 7 * Math.pow(m, .7) : 1.8 * m * Math.min(1, Math.abs(speed) / 2),
+            z: ghost ? 1 : 10 - mod(s - (q > 0 ? 1 : 0), 6)
+          };
+        }
+        return states;
+      }
+
+      function renderStates(states) {
+        if (!geometry) return;
+        rendered = states;
+        const { W, S, floor } = geometry;
+        states.forEach((state, i) => {
+          const entry = modelEls[i];
+          const h = entry.naturalHeight, w = entry.naturalWidth;
+          const left = state.x * W - w * state.scale / 2;
+          const top = floor - state.rise * S - h * state.scale;
+          entry.el.style.zIndex = String(state.z);
+          entry.el.style.transform = "translate3d(" + left + "px," + top + "px,0) scale(" + state.scale + ")";
+          entry.el.style.opacity = String(state.opacity);
+          entry.el.style.filter = state.blur > .05 ? "blur(" + (state.blur * (S / 592) / Math.max(state.scale,.4)) + "px)" : "none";
+        });
+        layoutButtons();
+        updatePill();
+      }
+
+      function renderNow() {
+        if (!geometry || !modelEls.length) return;
+        if (timedMove) return;
+        if (continuous) renderContinuous(performance.now());
+        else renderStates(looks.map((_, i) => slotState(mod(i - front, 6))));
+      }
+
+      function bezierEase(t) {
+        const x1=.75, y1=0, x2=.3, y2=.95;
+        let lo=0, hi=1, u=t;
+        for (let i=0;i<22;i++) {
+          u=(lo+hi)/2;
+          const x=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;
+          if (x<t) lo=u; else hi=u;
+        }
+        return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u;
+      }
+      function startAutoplay() {
+        clearTimeout(autoplayTimer);
+        if (prefersReduced.matches || document.hidden || panelHovered || panelFocus || dragging || continuous || Date.now()-lastPanelTouch < 6000) return;
+        autoplayTimer = setTimeout(() => advance(1, false), 2000);
+      }
+      function resetAutoplay() { startAutoplay(); }
+
+      function advance(k, userInitiated) {
+        if (k <= 0 || !geometry) return;
+        clearTimeout(autoplayTimer);
+        const start = rendered.length ? rendered.map(state => ({...state})) : looks.map((_,i)=>slotState(mod(i-front,6)));
+        const oldFront = front;
+        front = mod(front + k, 6);
+        swapPanel(front);
+        if (userInitiated) liveRegion.textContent = looks[front].name + ", " + looks[front].products.length + " pieces";
+        if (prefersReduced.matches) {
+          timedMove = null;
+          continuous = null;
+          renderStates(looks.map((_,i)=>slotState(mod(i-front,6))));
+          startAutoplay();
+          return;
+        }
+        const wrapping = start.map((_, i) => mod(i - oldFront, 6) < k);
+        const pop = k >= 2 ? mod(oldFront + k, 6) : -1;
+        const newSlots = start.map((_,i)=>mod(i-front,6));
+        timedMove = { start, from: oldFront, to: front, k, began: performance.now(), wrapping, pop, newSlots };
+        continuous = null;
+        renderStates(start);
+        startAutoplay();
+      }
+
+      function tick(now) {
+        frameId = requestAnimationFrame(tick);
+        const dt = lastFrame ? Math.min(64, now-lastFrame) : 16;
+        lastFrame = now;
+        if (timedMove) {
+          const move = timedMove;
+          const elapsed = now - move.began;
+          const states = move.start.map((start, i) => {
+            const slot = move.newSlots[i], end = slotState(slot);
+            let t = clamp((elapsed - 33) / 780, 0, 1);
+            const eased = bezierEase(t);
+            let result = {
+              x: start.x + (end.x-start.x)*eased,
+              rise: start.rise + (end.rise-start.rise)*eased,
+              scale: start.scale + (end.scale-start.scale)*eased,
+              opacity: start.opacity + (end.opacity-start.opacity)*eased,
+              blur: 0,
+              z: move.wrapping[i] ? 1 : 10-slot
+            };
+            const ghostT = clamp((elapsed-150)/540,0,1);
+            if (move.wrapping[i]) {
+              result.opacity *= 1-.68*halfSine(ghostT);
+              result.blur = 7*halfSine(ghostT);
+            } else if (i !== move.pop) {
+              result.blur = 1.8*halfSine((elapsed-280)/340);
+            }
+            if (i === move.pop && elapsed < 75) {
+              const popT=clamp(elapsed/75,0,1), popEase=1-(1-popT)*(1-popT);
+              result.scale=start.scale+(end.scale-start.scale)*popEase;
+              result.opacity=start.opacity+(end.opacity-start.opacity)*popEase;
+            }
+            if (slot === 1 && elapsed >= 800 && elapsed < 1030) {
+              const settle=smoothstep((elapsed-800)/230);
+              const base=end.scale/1.065;
+              result.scale=base+(end.scale-base)*settle;
+            } else if (slot === 1 && elapsed >= 1030) result.scale=end.scale;
+            return result;
+          });
+          renderStates(states);
+          if (elapsed >= 1030) {
+            timedMove = null;
+            renderStates(looks.map((_,i)=>slotState(mod(i-front,6))));
+            startAutoplay();
+          }
+        } else if (continuous) {
+          const c = continuous;
+          const step = Math.min(.25, dt / 1000);
+          if (c.target !== null && !c.dragging) {
+            const offset = c.P - c.target;
+            const coeff = c.velocity + 8.5 * offset;
+            const e = Math.exp(-8.5 * step);
+            c.P = c.target + (offset + coeff * step) * e;
+            c.velocity = (c.velocity - 8.5 * coeff * step) * e;
+            if (Math.abs(c.P-c.target)<.002 && Math.abs(c.velocity)<.03) {
+              c.P=c.target; c.velocity=0; c.target=null;
+              const previousShown = front;
+              front=mod(Math.round(c.P),6);
+              if (front !== previousShown) swapPanel(front);
+              if (front !== c.startFront) {
+                liveRegion.textContent = looks[front].name + ", " + looks[front].products.length + " pieces";
+              }
+              continuous=null;
+              renderStates(looks.map((_,i)=>slotState(mod(i-front,6))));
+              startAutoplay();
+            }
+          }
+          if (continuous) {
+            renderContinuous(now);
+            const nearest=mod(Math.round(c.P),6);
+            if (Math.abs(c.P - nearest) > .54 && nearest !== front) swapPanel(nearest);
+          }
+        } else if (scrollTarget !== null && !prefersReduced.matches) {
+          const elapsed = scrollLast ? Math.min(64, now-scrollLast) : 16;
+          scrollLast = now;
+          const diff = scrollTarget - panelScroll.scrollTop;
+          panelScroll.scrollTop += diff * (1-Math.exp(-elapsed/70));
+          if (Math.abs(diff)<1) { panelScroll.scrollTop=scrollTarget; scrollTarget=null; }
+          updateScrollbar();
+        }
+        if (pill.style.opacity !== "0") updatePill();
+      }
+
+      function updatePill() {
+        if (!geometry || !rendered.length) return;
+        const index = dragging ? -1 : (hoveringLook >= 0 ? hoveringLook : focusedLook);
+        if (index < 0 || (!buttonOnScreen(index))) {
+          pill.style.opacity = "0";
+          return;
+        }
+        const currentIndex = mod(front + index,6);
+        const state = rendered[currentIndex];
+        if (!state) return;
+        const entry = modelEls[currentIndex];
+        const text = looks[currentIndex].name;
+        if (pill.textContent !== text) pill.textContent = text;
+        const width=pill.offsetWidth, height=pill.offsetHeight;
+        const center=state.x*geometry.W;
+        const left=clamp(center-width/2,6,geometry.W-width-6);
+        const modelTop=geometry.floor-state.rise*geometry.S-entry.naturalHeight*state.scale;
+        const top=clamp(modelTop-height-state.scale*geometry.S*.035-6,4,geometry.H-height-4);
+        pill.style.transform="translate3d("+left+"px,"+top+"px,0) scaleY(1)";
+        pill.style.opacity="1";
+      }
+      function buttonOnScreen(slot) { return slot >= 0 && slot < 5 && (hoveringLook >= 0 || focusedLook >= 0); }
+
+      function beginContinuous() {
+        if (continuous) return;
+        const now = performance.now();
+        let P = front, velocity = 0;
+        if (timedMove) {
+          const elapsed = now - timedMove.began;
+          const t = clamp((elapsed - 33) / 780, 0, 1);
+          const before = bezierEase(clamp((elapsed - 8 - 33) / 780, 0, 1));
+          const after = bezierEase(clamp((elapsed + 8 - 33) / 780, 0, 1));
+          P = timedMove.to - 1 + bezierEase(t);
+          velocity = (after - before) / .016;
+        }
+        const base = stateAtPosition(P, velocity);
+        const offsets = rendered.map((state, index) => {
+          const difference = {};
+          ["x", "rise", "scale", "opacity", "blur"].forEach(key => difference[key] = state[key] - base[index][key]);
+          return difference;
+        });
+        continuous={P, target:null, velocity, dragging:false, startFront:front, offsets, offsetStarted:now};
+        if (timedMove) timedMove=null;
+      }
+
+      function renderContinuous(now) {
+        const c = continuous;
+        const states = stateAtPosition(c.P, c.velocity);
+        if (c.offsets && c.offsets.length) {
+          const fade = 1 - smoothstep(clamp((now - c.offsetStarted) / 280, 0, 1));
+          states.forEach((state, index) => {
+            ["x", "rise", "scale", "opacity", "blur"].forEach(key => state[key] += c.offsets[index][key] * fade);
+          });
+        }
+        renderStates(states);
+      }
+
+      function onStageWheel(event) {
+        if (event.ctrlKey || dragging) return;
+        event.preventDefault();
+        lastPanelTouch = 0;
+        resetAutoplay();
+        const factor=event.deltaMode===1?32:event.deltaMode===2?300:1;
+        const deltaX=event.deltaX*factor, deltaY=event.deltaY*factor;
+        let delta=Math.abs(deltaX)>Math.abs(deltaY)?deltaX:deltaY;
+        if (!delta) return;
+        beginContinuous();
+        const c=continuous;
+        const direction=Math.sign(delta);
+        if (prefersReduced.matches) {
+          const destination = c.P + delta / 300;
+          front = mod(direction > 0 ? Math.ceil(destination - .08) : Math.floor(destination + .08), 6);
+          timedMove = null;
+          continuous = null;
+          swapPanel(front);
+          renderStates(looks.map((_,i)=>slotState(mod(i-front,6))));
+          liveRegion.textContent = looks[front].name + ", " + looks[front].products.length + " pieces";
+          return;
+        }
+        if (c.lastDirection && direction!==c.lastDirection) c.target=Math.round(c.P);
+        c.lastDirection=direction;
+        c.target=(c.target===null?c.P:c.target)+delta/300;
+        c.target=clamp(c.target,c.P-6,c.P+6);
+        clearTimeout(c.snapTimer);
+        c.snapTimer=setTimeout(()=>{
+          if (!continuous || continuous!==c) return;
+          c.target=direction>0?Math.ceil(c.target-.08):Math.floor(c.target+.08);
+          c.target=clamp(c.target,c.P-6,c.P+6);
+        },130);
+      }
+
+      function onPointerDown(event) {
+        if (event.button !== 0 || event.target.closest(".tools")) return;
+        if (!geometry) return;
+        if (event.pointerType === "touch") lastPanelTouch = 0;
+        dragging={pointerId:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startP:null,startFront:front,active:false,samples:[]};
+        resetAutoplay();
+      }
+      function onPointerMove(event) {
+        if (!dragging || event.pointerId!==dragging.pointerId) return;
+        const fromStart=event.clientX-dragging.startX;
+        if (!dragging.active && Math.abs(fromStart)<6) return;
+        if (!dragging.active) {
+          dragging.active=true;
+          dragConsumedClick=true;
+          beginContinuous();
+          continuous.dragging=true;
+          continuous.startFront=front;
+          continuous.target=null;
+          dragging.startP=continuous.P;
+          dragging.thresholdX=event.clientX;
+          stage.classList.add("is-dragging");
+          stage.setPointerCapture(event.pointerId);
+        }
+        const dx=event.clientX-dragging.thresholdX;
+        const span=(geometry.slots[0].x-geometry.slots[4].x)*geometry.W/4;
+        continuous.P=dragging.startP+dx/Math.max(1,span);
+        continuous.velocity=0;
+        const now=performance.now();
+        dragging.samples.push({p:continuous.P,t:now});
+        dragging.samples=dragging.samples.filter(sample=>now-sample.t<=100);
+        renderContinuous(now);
+      }
+      function finishDrag(event) {
+        if (!dragging || (event && event.pointerId!==dragging.pointerId)) return;
+        const wasActive=dragging.active;
+        if (wasActive && continuous) {
+          const now=performance.now(), samples=dragging.samples;
+          let velocity=0;
+          if (samples.length>1) {
+            const first=samples[0], last=samples[samples.length-1];
+            if (now-last.t<=90) velocity=(last.p-first.p)/(Math.max(50,last.t-first.t)/1000);
+          }
+          const distance=Math.abs(continuous.P-dragging.startP);
+          const allowance=Math.min(2,.2+distance);
+          let target=Math.round(continuous.P+clamp(velocity*.18,-allowance,allowance));
+          if (target===dragging.startFront && distance>.22 && Math.sign(continuous.P-dragging.startP)===Math.sign(velocity || continuous.P-dragging.startP)) {
+            target=dragging.startFront+Math.sign(continuous.P-dragging.startP);
+          }
+          let targetVelocity=velocity;
+          if (Math.sign(target-continuous.P)!==Math.sign(velocity)) targetVelocity=0;
+          else targetVelocity=clamp(velocity,-8.5*Math.abs(target-continuous.P),8.5*Math.abs(target-continuous.P));
+          if (prefersReduced.matches) {
+            front=mod(target,6);
+            continuous=null;
+            swapPanel(front);
+            renderStates(looks.map((_,i)=>slotState(mod(i-front,6))));
+            liveRegion.textContent = looks[front].name + ", " + looks[front].products.length + " pieces";
+          } else {
+            continuous.velocity=targetVelocity;
+            continuous.target=target;
+            continuous.dragging=false;
+          }
+        }
+        dragging=null;
+        stage.classList.remove("is-dragging");
+        if (wasActive) setTimeout(()=>{dragConsumedClick=false;},0);
+        resetAutoplay();
+      }
+
+      function updateScrollbar() {
+        const view=panelScroll.clientHeight, content=panelScroll.scrollHeight;
+        if (!view || content<=view+1) { scrollbar.classList.remove("visible"); return; }
+        scrollbar.classList.add("visible");
+        const height=Math.max(28,view*view/content);
+        const top=(view-height)*panelScroll.scrollTop/(content-view);
+        scrollThumb.style.height=height+"px";
+        scrollThumb.style.transform="translateY("+top+"px)";
+      }
+      function onPanelWheel(event) {
+        if (event.ctrlKey || prefersReduced.matches) return;
+        event.preventDefault();
+        const factor=event.deltaMode===1?32:event.deltaMode===2?panelScroll.clientHeight:1;
+        const max=panelScroll.scrollHeight-panelScroll.clientHeight;
+        scrollTarget=clamp((scrollTarget===null?panelScroll.scrollTop:scrollTarget)+event.deltaY*factor,0,max);
+        resetAutoplay();
+      }
+
+      function setupScrollControls() {
+        panelScroll.addEventListener("wheel",onPanelWheel,{passive:false});
+        panelScroll.addEventListener("keydown",()=>{scrollTarget=null;});
+        panelScroll.addEventListener("scroll",()=>{updateScrollbar(); resetAutoplay();},{passive:true});
+        panel.addEventListener("mouseenter",()=>{panelHovered=true;resetAutoplay();});
+        panel.addEventListener("mouseleave",()=>{panelHovered=false;resetAutoplay();});
+        panel.addEventListener("focusin",()=>{panelFocus=true;resetAutoplay();});
+        panel.addEventListener("focusout",event=>{if(!panel.contains(event.relatedTarget)){panelFocus=false;resetAutoplay();}});
+        panel.addEventListener("touchstart",()=>{lastPanelTouch=Date.now();scrollTarget=null;resetAutoplay();},{passive:true});
+        panel.addEventListener("touchmove",()=>{lastPanelTouch=Date.now();scrollTarget=null;},{passive:true});
+        panel.addEventListener("touchend",()=>{lastPanelTouch=Date.now();scrollTarget=null;resetAutoplay();},{passive:true});
+        scrollbar.addEventListener("pointerdown",event=>{
+          event.preventDefault();
+          scrollPointer={id:event.pointerId,y:event.clientY,top:panelScroll.scrollTop};
+          scrollbar.setPointerCapture(event.pointerId);
+          scrollTarget=null;
+        });
+        scrollbar.addEventListener("pointermove",event=>{
+          if(!scrollPointer||event.pointerId!==scrollPointer.id)return;
+          const view=panelScroll.clientHeight, content=panelScroll.scrollHeight;
+          panelScroll.scrollTop=scrollPointer.top+(event.clientY-scrollPointer.y)*content/view;
+          updateScrollbar();
+        });
+        const end=()=>{scrollPointer=null;resetAutoplay();};
+        scrollbar.addEventListener("pointerup",end);
+        scrollbar.addEventListener("pointercancel",end);
+      }
+
+      function initializeModels(image) {
+        const layer=$(".looks");
+        looks.forEach((look,index)=>{
+          const el=document.createElement("div");
+          el.className="look";
+          const shadow=document.createElement("div");
+          shadow.className="look-shadow";
+          const canvas=document.createElement("canvas");
+          el.append(shadow,canvas);
+          layer.append(el);
+          const entry={index,el,canvas,image,backingScale:0,naturalWidth:0,naturalHeight:0};
+          modelEls.push(entry);
+          paintLook(entry,Math.min(1,Math.min(2,devicePixelRatio||1)/1));
+        });
+        layer.style.visibility="visible";
+        layout();
+        swapPanel(0);
+        const introElements=[$(".wordmark"),$(".headline span"),$(".subtitle span"),$(".panel-heading span"),countEl];
+        let entranceStarted=false;
+        const startEntrance=()=>{
+          if(entranceStarted)return;
+          entranceStarted=true;
+          layout();
+          document.body.classList.remove("loading");
+          introElements.forEach((element,index)=>{
+            element.classList.add("enter");
+            element.style.animationDelay=(index*75)+"ms";
+            setTimeout(()=>{element.style.animation="none";element.style.opacity="1";element.style.transform="none";},2200+index*75);
+          });
+        };
+        document.fonts.ready.then(startEntrance);
+        setTimeout(()=>{
+          if(entranceStarted)return;
+          entranceStarted=true;
+          document.body.classList.remove("loading");
+          introElements.forEach(element=>{element.style.opacity="1";element.style.transform="none";});
+        },2500);
+        startAutoplay();
+        if (!frameId) frameId=requestAnimationFrame(tick);
+      }
+
+      function loadModels(attempt=0) {
+        const image=new Image();
+        image.crossOrigin="anonymous";
+        image.onload=()=>initializeModels(image);
+        image.onerror=()=>{
+          if(attempt<2) setTimeout(()=>loadModels(attempt+1),700);
+          else {
+            document.body.classList.remove("loading");
+            liveRegion.textContent="The lookbook images could not be loaded. Please check your connection and refresh.";
+            console.error("TARROW model sheet failed to load after three attempts.");
+          }
+        };
+        image.src=MODEL_URL;
+      }
+
+      stage.addEventListener("wheel",onStageWheel,{passive:false});
+      stage.addEventListener("pointerdown",onPointerDown);
+      stage.addEventListener("pointermove",onPointerMove);
+      stage.addEventListener("pointerup",finishDrag);
+      stage.addEventListener("pointercancel",finishDrag);
+      stage.addEventListener("lostpointercapture",finishDrag);
+      stage.addEventListener("click",event=>{
+        if(dragConsumedClick){dragConsumedClick=false;event.preventDefault();}
+      });
+      document.addEventListener("visibilitychange",resetAutoplay);
+      window.addEventListener("resize",layout,{passive:true});
+      const stageObserver=new ResizeObserver(layout);
+      stageObserver.observe(stage);
+      const panelObserver=new ResizeObserver(fitPackshots);
+      panelObserver.observe(panelScroll);
+      panelObserver.observe(cardsEl);
+      setupScrollControls();
+      prefersReduced.addEventListener?.("change",()=>{if(prefersReduced.matches){clearTimeout(autoplayTimer);timedMove=null;continuous=null;renderNow();}else startAutoplay();});
+      loadModels();
+    })();
+  </script>
+</body>
+</html>
